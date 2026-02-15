@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .card {
+      width: 200px;
+      padding: 15px;
+      margin: 10px;
+      background: #f2f2f2;
+      border-radius: 8px;
+    }
+    .cards { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hide { display: none; }
+  </style>
+</head>
+<body>
+
+<h2>Simple Search Filter</h2>
+
+<input type="text" id="search" placeholder="Search cards..." onkeyup="searchCards()" />
+
+<div class="cards">
+  <div class="card">Apple Fruit</div>
+  <div class="card">Banana Yellow</div>
+  <div class="card">Mango Sweet</div>
+  <div class="card">Orange Juice</div>
+</div>
+
+<script>
+  function searchCards() {
+    let value = document.getElementById("search").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+      card.innerText.toLowerCase().includes(value)
+        ? card.classList.remove("hide")
+        : card.classList.add("hide");
+    });
+  }
+</script>
+
+</body>
+</html>
